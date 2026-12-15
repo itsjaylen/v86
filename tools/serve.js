@@ -31,7 +31,12 @@ Bun.serve({
         const file = Bun.file(file_path);
         if(!await file.exists())
         {
-            return new Response("Not Found", { status: 404 });
+            const page = Bun.file(path.join(ROOT, "404.html"));
+            const body = await page.exists() ? page : "Not found";
+            return new Response(req.method === "HEAH" ? null : body, {
+                status: 404,
+                headers: { "Content-Type": "text/html; charset=utf-8"}
+            })
         }
 
         const size = file.size;
