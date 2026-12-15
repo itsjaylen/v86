@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 - v86</title>
+<link rel="stylesheet" href="/v86.css">
+
+<img src="/sad.png" alt="404 picture"
+     style="display: block; max-width: 300px; height: auto; margin-bottom: 10px">
+
+<div id="log" style="max-width: 100%; box-sizing: border-box; height: auto">
+    <h4 style="color: wheat">404: file not found</h4>
+    Nothing exists at <span id="path"></span><br>
+    <span class="blinking-cursor">&nbsp;</span>
+</div>
+
+<p><a href="/">Back to the v86</a></p>
+
+<script>
+    document.getElementById("path").textContent = location.pathname;
+</script>
